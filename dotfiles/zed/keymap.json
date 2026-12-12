@@ -1,0 +1,35 @@
+[
+  {
+    "bindings": {
+      "j j": "vim::NormalBefore",
+      "j k": "vim::NormalBefore"
+    },
+    "context": "vim_mode == insert"
+  },
+  {
+    "bindings": {
+      "[ d": "editor::GoToPreviousDiagnostic",
+      "] d": "editor::GoToDiagnostic",
+      "g d": "editor::GoToDefinition",
+      "g i": "editor::GoToImplementation",
+      "g r": "editor::FindAllReferences",
+      "g y": "editor::GoToTypeDefinition",
+      "shift-k": "editor::Hover",
+      "space b b": "tab_switcher::Toggle",
+      "space b d": "pane::CloseActiveItem",
+      "space c a": "editor::ToggleCodeActions",
+      "space c f": "editor::Format",
+      "space c r": "editor::Rename",
+      "space e": "project_panel::ToggleFocus",
+      "space f f": "file_finder::Toggle",
+      "space f g": "pane::DeploySearch",
+      "space g g": "git_panel::ToggleFocus",
+      "space s S": "project_symbols::Toggle",
+      "space s s": "outline::Toggle",
+      "space space": "file_finder::Toggle",
+      "space t": "terminal_panel::ToggleFocus",
+      "space x x": "diagnostics::Deploy"
+    },
+    "context": "VimControl && !menu && vim_mode != insert"
+  }
+]

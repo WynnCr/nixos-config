@@ -1,8 +1,17 @@
-{ lib, pkgs, ... }:
-
 {
-  # niri config: read-only, edit dotfiles/niri/config.kdl in this flake.
-  xdg.configFile."niri/config.kdl".source = ../dotfiles/niri/config.kdl;
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+
+let
+  # Points at the real file in ~/nixos-config, so edits apply without a rebuild.
+  link = path: config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/${path}";
+in
+{
+  # niri reloads this file by itself when it changes.
+  xdg.configFile."niri/config.kdl".source = link "dotfiles/niri/config.kdl";
 
   # Cursor: Bibata Modern Ice for GTK, X11/Xwayland and niri.
   home.pointerCursor = {

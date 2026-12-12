@@ -41,6 +41,15 @@ After the first build, `rebuild` and `update` are shell aliases.
 - If anything misbehaves: `dms doctor -v`.
 - Ghostty prints a theme warning until Dux Shell generates its first colour theme. Pick a wallpaper.
 
+## Live-edited configs
+
+These are symlinks into `~/nixos-config/dotfiles`, so an edit applies immediately and no rebuild is
+needed: niri (`config.kdl`), Ghostty, starship, Zed (`settings.json`, `keymap.json`) and syahi
+(`~/.config/nvim`). Everything else is declarative and needs `rebuild`. The repo must live at
+`~/nixos-config` for the links to resolve.
+
+Updates arrive as `.patch` files: `git apply x.patch && rebuild`.
+
 ## Shell: fish + starship
 
 fish is the login shell (`programs.fish.enable` plus `users.users.amrit.shell`). Vi key bindings with

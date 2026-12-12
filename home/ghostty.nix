@@ -1,45 +1,13 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   programs.ghostty = {
     enable = true;
     package = pkgs.ghostty;
     enableFishIntegration = true;
-    settings = {
-      font-family = "Maple Mono NF";
-      font-size = 12;
-
-      window-decoration = false;
-      window-padding-x = 12;
-      window-padding-y = 12;
-      background-opacity = 1.0;
-      background-blur-radius = 32;
-      gtk-titlebar = false;
-      gtk-single-instance = true;
-
-      cursor-style = "block";
-      cursor-style-blink = true;
-      scrollback-limit = 10000000;
-      mouse-hide-while-typing = true;
-      copy-on-select = false;
-      confirm-close-surface = false;
-      app-notifications = false;
-
-      shell-integration = "detect";
-      shell-integration-features = "cursor,sudo,title,no-cursor";
-
-      keybind = [
-        "ctrl+shift+n=new_window"
-        "ctrl+t=new_tab"
-        "ctrl+plus=increase_font_size:1"
-        "ctrl+minus=decrease_font_size:1"
-        "ctrl+zero=reset_font_size"
-        "shift+enter=text:\\n"
-      ];
-
-      # Colours follow your wallpaper. Dux Shell writes ~/.config/ghostty/themes/dankcolors
-      # the first time it generates a theme; until then Ghostty logs a harmless warning.
-      theme = "dankcolors";
-    };
+    # No `settings` here on purpose: the config is dotfiles/ghostty/config, linked live.
   };
+
+  xdg.configFile."ghostty/config".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/dotfiles/ghostty/config";
 }

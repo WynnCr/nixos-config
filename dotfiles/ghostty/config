@@ -1,0 +1,33 @@
+# Ghostty. ~/.config/ghostty/config is a live symlink to this file. Reload with Ctrl+Shift+,
+font-family = Maple Mono NF
+font-size = 12
+
+window-decoration = false
+window-padding-x = 12
+window-padding-y = 12
+background-opacity = 1.0
+background-blur-radius = 32
+gtk-titlebar = false
+gtk-single-instance = true
+
+cursor-style = block
+cursor-style-blink = true
+scrollback-limit = 10000000
+mouse-hide-while-typing = true
+copy-on-select = false
+confirm-close-surface = false
+app-notifications = false
+
+shell-integration = detect
+shell-integration-features = cursor,sudo,title,no-cursor
+
+keybind = ctrl+shift+n=new_window
+keybind = ctrl+t=new_tab
+keybind = ctrl+plus=increase_font_size:1
+keybind = ctrl+minus=decrease_font_size:1
+keybind = ctrl+zero=reset_font_size
+keybind = shift+enter=text:\n
+
+# Colours follow your wallpaper. Dux Shell writes ~/.config/ghostty/themes/dankcolors the first
+# time it generates a theme; until then Ghostty logs a harmless warning.
+theme = dankcolors

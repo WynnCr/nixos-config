@@ -78,8 +78,8 @@
     settings = {
       init.defaultBranch = "main";
       pull.rebase = true;
-      # user.name  = "...";
-      # user.email = "...";
+      user.email = "299551964+WynnCr@users.noreply.github.com";
+      # user.name = "...";
     };
   };
 }

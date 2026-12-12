@@ -1,14 +1,26 @@
-{ lib, pkgs, ... }:
-
 {
-  # syahi lives in ~/.config/nvim as a normal, writable directory: it keeps its own
-  # nvim-pack-lock.json there and :LangAdd writes new files into lua/langs/.
-  # It is copied from dotfiles/nvim once, only if ~/.config/nvim does not exist.
-  home.activation.seedSyahi = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    dst="$HOME/.config/nvim"
-    if [ ! -e "$dst" ]; then
-      run mkdir -p "$HOME/.config"
-      run cp -r --no-preserve=mode,ownership ${../dotfiles/nvim} "$dst"
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+
+let
+  repo = "${config.home.homeDirectory}/nixos-config";
+in
+{
+  # syahi is edited in place: ~/.config/nvim is a symlink to dotfiles/nvim in this repo, so
+  # changes (and nvim-pack-lock.json, :LangAdd files) land in git, with no copy and no rebuild.
+  xdg.configFile."nvim".source = config.lib.file.mkOutOfStoreSymlink "${repo}/dotfiles/nvim";
+
+  # One-time migration from the old seeded copy: keep its lockfile, move the folder aside.
+  home.activation.migrateSyahi = lib.hm.dag.entryBefore [ "checkLinkTargets" ] ''
+    old="$HOME/.config/nvim"
+    if [ -d "$old" ] && [ ! -L "$old" ]; then
+      if [ -f "$old/nvim-pack-lock.json" ] && [ -d "${repo}/dotfiles/nvim" ]; then
+        run cp -f "$old/nvim-pack-lock.json" "${repo}/dotfiles/nvim/nvim-pack-lock.json"
+      fi
+      run mv "$old" "$old.pre-symlink.$(date +%s)"
     fi
   '';
 
