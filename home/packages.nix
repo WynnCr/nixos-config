@@ -26,7 +26,8 @@ in
       # ── Everyday apps ──
       loupe # images
       papers # PDFs
-      mpv
+      cine # default video player (mpv-based, GTK4)
+      mpv # CLI, for scripts and `mpv url`
       file-roller
       seahorse
 
