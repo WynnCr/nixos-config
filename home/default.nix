@@ -7,6 +7,7 @@
     ./ghostty.nix
     ./neovim.nix
     ./zed.nix
+    ./zen.nix
     ./shell.nix
     ./starship.nix
     ./xdg.nix
