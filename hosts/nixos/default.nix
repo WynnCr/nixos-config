@@ -63,6 +63,7 @@
 
   # ── Desktop: niri + Dux Shell ───────────────────────────────────────────
   programs.niri.enable = true; # also makes Nautilus the portal file chooser
+  programs.firefox.enable = true;
 
   # Dux Shell (formerly DankMaterialShell). It runs as a systemd user service
   # on graphical-session.target and ships its own polkit agent, notifications,
