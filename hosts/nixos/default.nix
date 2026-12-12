@@ -1,7 +1,10 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
-  imports = [ ./hardware-configuration.nix ];
+  imports = [
+    ./hardware-configuration.nix
+    inputs.blip.nixosModules.default
+  ];
 
   # ── Boot ────────────────────────────────────────────────────────────────
   boot.loader.systemd-boot = {
@@ -116,6 +119,9 @@
 
   # ── Running generic Linux binaries (Mason LSPs, AppImages, cargo tools) ─
   programs.nix-ld.enable = true;
+
+  # ── File sharing ────────────────────────────────────────────────────────
+  programs.blip.enable = true;
 
   # ── Fonts ───────────────────────────────────────────────────────────────
   fonts = {

@@ -35,6 +35,8 @@
     # The `cachix` branch always points at the latest commit CI has cached. Also not
     # following our nixpkgs, for the same reason as Sonora.
     luciole.url = "github:noctalia-dev/luciole/cachix";
+
+    blip.url = "github:blip-net/nix";
   };
 
   outputs =
